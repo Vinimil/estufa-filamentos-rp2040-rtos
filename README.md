@@ -4,7 +4,6 @@
 ![Platform](https://img.shields.io/badge/Platform-Raspberry%20Pi%20Pico%20(RP2040)-C51A4A?style=flat-square&logo=raspberrypi&logoColor=white)
 ![RTOS](https://img.shields.io/badge/RTOS-FreeRTOS%20v11.2.0-2E7D32?style=flat-square)
 ![Edge ML](https://img.shields.io/badge/Edge%20ML-Embedded%20Inference-FF6F00?style=flat-square)
-![License](https://img.shields.io/badge/License-MIT-blue?style=flat-square)
 
 Sistema embarcado de controle térmico, desumidificação ativa e inferência preditiva (*Edge Machine Learning*) desenvolvido em **C/C++** sobre o microcontrolador **Raspberry Pi Pico (RP2040)** executando **FreeRTOS**. Projetado para remoção controlada de umidade em polímeros higroscópicos utilizados na manufatura aditiva (PLA, PETG, Nylon, ABS), integrando malha de controle PID sintonizada para a inércia térmica da câmara, modulação proporcional no tempo (TPO) para proteção de relés eletromecânicos, barramentos I²C isolados com autorrecuperação e estimativa embarcada do tempo restante de secagem.
 
@@ -125,5 +124,4 @@ estufa-filamentos-rp2040-rtos/
 ├── inteligencia_artificial.c    # Pipeline de extração de features e inferência embarcada
 ├── inteligencia_artificial.h    # Interface pública do módulo de IA (somente informativo)
 ├── modelo_secagem.h             # Pesos e parâmetros de normalização dos modelos treinados
-├── .gitignore                   # Exclusão de artefatos de build e dependências locais
-└── LICENSE                      # Licença MIT
+└── .gitignore                   # Exclusão de artefatos de build e dependências locais
