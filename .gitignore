@@ -1,0 +1,29 @@
+# Pastas de compilacao e artefatos gerados
+build/
+cmake-build-*/
+*.uf2
+*.elf
+*.bin
+*.hex
+*.dis
+*.map
+*.o
+*.obj
+*.a
+*.d
+
+# Dependencias externas
+FreeRTOS-Kernel/
+pico-sdk/
+
+# Arquivos temporarios, backups e logs locais
+*.bak*
+*.tmp
+*.log
+*.csv
+.DS_Store
+Thumbs.db
+
+# Configuracoes locais de IDE
+.vscode/*
+!.vscode/extensions.json
