@@ -125,7 +125,14 @@ O controlador opera com período de amostragem $T_s = 0,2\text{ s}$ sobre o erro
 ### 5.3. Modulação Proporcional no Tempo (TPO)
 A potência contínua $u \in [0\%, 100\%]$ é convertida em estado discreto do relé dentro de uma janela fixa $T_{\text{janela}} = 30\text{ s}$ com pulso mínimo de comutação $T_{\text{min}} = 3\text{ s}$ ($10\%$ da janela):
 
-$$\text{Relé}(t) = \begin{cases} \text{OFF}, & \text{se } u < 10\% \\ \text{ON}, & \text{se } u > 90\% \\ \text{ON para } t_{\text{janela}} < \left(\frac{u}{100} \cdot 30\text{ s}\right), & \text{se } 10\% \le u \le 90\% \end{cases}$$
+$$
+\text{Relé}(t) = \begin{cases} \text{OFF}, & \text{se } u < 10\% \\ \text{ON}, & \text{se } u > 90\% \\ \text{ON para } t_{\text{janela}} < \left(\dfrac{u}{100} \cdot 30\text{ s}\right), & \text{se } 10\% \le u \le 90\% \end{cases}
+$$
+
+### 5.4. Controle de Exaustão por Trava Térmica e Histerese
+O exaustor (`GP19`) só é autorizado a operar após o ar atingir o limiar térmico $T_{\text{lib}} = \text{clamp}(T_{\text{setpoint}} - 5,0\text{ }^\circ\text{C},\; 35,0\text{ }^\circ\text{C},\; 45,0\text{ }^\circ\text{C})$, com histerese térmica de $2,0\text{ }^\circ\text{C}$. Uma vez liberado, o acionamento segue malha de histerese higrométrica:
+* **Liga Exaustor:** $\text{UR} > 35,0\%$
+* **Desliga Exaustor:** $\text{UR} < 25,0\%$
 
 ### 5.4. Controle de Exaustão por Trava Térmica e Histerese
 O exaustor (`GP19`) só é autorizado a operar após o ar atingir o limiar térmico $T_{\text{lib}} = \text{clamp}(T_{\text{setpoint}} - 5,0\text{ }^\circ\text{C},\; 35,0\text{ }^\circ\text{C},\; 45,0\text{ }^\circ\text{C})$, com histerese térmica de $2,0\text{ }^\circ\text{C}$. Uma vez liberado, o acionamento segue malha de histerese higrométrica:
