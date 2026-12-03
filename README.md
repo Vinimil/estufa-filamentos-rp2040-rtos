@@ -111,7 +111,8 @@ O firmware utiliza o **FreeRTOS v11.2.0** em configuração *single-core* determ
 Para eliminar ruídos impulsivos gerados pelo chaveamento de cargas indutivas/resistivas, cada leitura do NTC passa por um **pipeline de filtragem digital em dois estágios**:
 1. **Filtro Não-Linear de Mediana (janela $N = 5$):** Ordena 5 conversões consecutivas do ADC e descarta os extremos, eliminando *spikes* elétricos pontuais.
 2. **Filtro Passa-Baixas Exponencial (EMA):** Suaviza a transição térmica com fator $\alpha = 0,25$:
-   $$V_{\text{filt}}[k] = 0,25 \cdot V_{\text{med}}[k] + 0,75 \cdot V_{\text{filt}}[k-1]$$
+
+$$V_{\text{filt}}[k] = 0,25 \cdot V_{\text{med}}[k] + 0,75 \cdot V_{\text{filt}}[k-1]$$
 
 A resistência instantânea do termistor é obtida pelo divisor de tensão ($R_{\text{ref}} = 14,7\text{ k}\Omega$) e convertida em temperatura absoluta via modelo de Steinhart-Hart simplificado ($\beta = 3950\text{ K}$, $R_0 = 10\text{ k}\Omega$ a $T_0 = 298,15\text{ K}$):
 
@@ -125,14 +126,7 @@ O controlador opera com período de amostragem $T_s = 0,2\text{ s}$ sobre o erro
 ### 5.3. Modulação Proporcional no Tempo (TPO)
 A potência contínua $u \in [0\%, 100\%]$ é convertida em estado discreto do relé dentro de uma janela fixa $T_{\text{janela}} = 30\text{ s}$ com pulso mínimo de comutação $T_{\text{min}} = 3\text{ s}$ ($10\%$ da janela):
 
-$$
-\text{Relé}(t) = \begin{cases} \text{OFF}, & \text{se } u < 10\% \\ \text{ON}, & \text{se } u > 90\% \\ \text{ON para } t_{\text{janela}} < \left(\dfrac{u}{100} \cdot 30\text{ s}\right), & \text{se } 10\% \le u \le 90\% \end{cases}
-$$
-
-### 5.4. Controle de Exaustão por Trava Térmica e Histerese
-O exaustor (`GP19`) só é autorizado a operar após o ar atingir o limiar térmico $T_{\text{lib}} = \text{clamp}(T_{\text{setpoint}} - 5,0\text{ }^\circ\text{C},\; 35,0\text{ }^\circ\text{C},\; 45,0\text{ }^\circ\text{C})$, com histerese térmica de $2,0\text{ }^\circ\text{C}$. Uma vez liberado, o acionamento segue malha de histerese higrométrica:
-* **Liga Exaustor:** $\text{UR} > 35,0\%$
-* **Desliga Exaustor:** $\text{UR} < 25,0\%$
+$$\text{Relé}(t) = \begin{cases} \text{OFF}, & \text{se } u < 10\% \\ \text{ON}, & \text{se } u > 90\% \\ \text{ON para } t_{\text{janela}} < \left(\dfrac{u}{100} \cdot 30\text{ s}\right), & \text{se } 10\% \le u \le 90\% \end{cases}$$
 
 ### 5.4. Controle de Exaustão por Trava Térmica e Histerese
 O exaustor (`GP19`) só é autorizado a operar após o ar atingir o limiar térmico $T_{\text{lib}} = \text{clamp}(T_{\text{setpoint}} - 5,0\text{ }^\circ\text{C},\; 35,0\text{ }^\circ\text{C},\; 45,0\text{ }^\circ\text{C})$, com histerese térmica de $2,0\text{ }^\circ\text{C}$. Uma vez liberado, o acionamento segue malha de histerese higrométrica:
@@ -202,9 +196,30 @@ estufa-filamentos-rp2040-rtos/
 
 ---
 
+## 9. Como Compilar e Gravar
+
+### Pré-requisitos
+* **Raspberry Pi Pico SDK v2.2.0** e toolchain **`arm-none-eabi-gcc`** (ou extensão oficial **Raspberry Pi Pico** no VS Code).
+* **CMake `>= 3.13`** e **Ninja**.
+* **FreeRTOS-Kernel `v11.2.0`** posicionado na raiz do repositório (`estufa-filamentos-rp2040-rtos/FreeRTOS-Kernel/`).
+
+### Compilação via Linha de Comando
+```bash
+git clone [https://github.com/Vinimil/estufa-filamentos-rp2040-rtos.git](https://github.com/Vinimil/estufa-filamentos-rp2040-rtos.git)
+cd estufa-filamentos-rp2040-rtos/firmware
+mkdir build && cd build
+cmake -G Ninja ..
+ninja
+```
+
+### Gravação na Placa (RP2040)
+1. Mantenha o botão **`BOOTSEL`** pressionado na Raspberry Pi Pico enquanto conecta o cabo USB ao computador.
+2. Copie o binário gerado `firmware/build/Estufa.uf2` para a unidade de armazenamento **`RPI-RP2`**.
+3. A placa reiniciará automaticamente e iniciará o escalonador FreeRTOS.
+
 ---
 
-## 9. Interface de Operação e Telemetria USB
+## 10. Interface de Operação e Telemetria USB
 
 ### Operação Local (Encoder Rotativo + OLED)
 * **Rotação (Tela Principal):** Ajusta continuamente o *setpoint* térmico entre $25\text{ }^\circ\text{C}$ e $75\text{ }^\circ\text{C}$ (passo de $1\text{ }^\circ\text{C}$).
@@ -223,7 +238,7 @@ Ao conectar um monitor serial (`115200 bps`, terminação `\n`), o firmware exib
 
 ---
 
-## 10. Autores
+## 11. Autores
 
 Projeto desenvolvido pelos graduandos em **Engenharia de Controle e Automação** do **Instituto Mauá de Tecnologia (IMT)**:
 
