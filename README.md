@@ -195,30 +195,9 @@ estufa-filamentos-rp2040-rtos/
 
 ---
 
-## 9. Como Compilar e Gravar
-
-### Pré-requisitos
-* **Raspberry Pi Pico SDK v2.2.0** e toolchain **`arm-none-eabi-gcc`** (ou extensão oficial **Raspberry Pi Pico** no VS Code).
-* **CMake `>= 3.13`** e **Ninja**.
-* **FreeRTOS-Kernel `v11.2.0`** posicionado na raiz do repositório (`estufa-filamentos-rp2040-rtos/FreeRTOS-Kernel/`).
-
-### Compilação via Linha de Comando
-```bash
-git clone [https://github.com/Vinimil/estufa-filamentos-rp2040-rtos.git](https://github.com/Vinimil/estufa-filamentos-rp2040-rtos.git)
-cd estufa-filamentos-rp2040-rtos/firmware
-mkdir build && cd build
-cmake -G Ninja ..
-ninja
-```
-
-### Gravação na Placa (RP2040)
-1. Mantenha o botão **`BOOTSEL`** pressionado na Raspberry Pi Pico enquanto conecta o cabo USB ao computador.
-2. Copie o binário gerado `firmware/build/Estufa.uf2` para a unidade de armazenamento **`RPI-RP2`**.
-3. A placa reiniciará automaticamente e iniciará o escalonador FreeRTOS.
-
 ---
 
-## 10. Interface de Operação e Telemetria USB
+## 9. Interface de Operação e Telemetria USB
 
 ### Operação Local (Encoder Rotativo + OLED)
 * **Rotação (Tela Principal):** Ajusta continuamente o *setpoint* térmico entre $25\text{ }^\circ\text{C}$ e $75\text{ }^\circ\text{C}$ (passo de $1\text{ }^\circ\text{C}$).
@@ -237,7 +216,7 @@ Ao conectar um monitor serial (`115200 bps`, terminação `\n`), o firmware exib
 
 ---
 
-## 11. Autores
+## 10. Autores
 
 Projeto desenvolvido pelos graduandos em **Engenharia de Controle e Automação** do **Instituto Mauá de Tecnologia (IMT)**:
 
